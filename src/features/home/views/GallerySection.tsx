@@ -1,6 +1,7 @@
 import { motion } from 'framer-motion';
 import type { HomeViewModel } from '../viewModels/useHomeViewModel';
 import { useGalleryViewModel } from '../viewModels/useGalleryViewModel';
+import { DragCue } from './DragCue';
 import { PhotoFrame } from '../../../shared/components/PhotoFrame';
 import { SectionHeading } from '../../../shared/components/SectionHeading';
 
@@ -19,6 +20,7 @@ export default function GallerySection({ vm }: { vm: HomeViewModel }) {
           <li className="w-[78vw] shrink-0 snap-center md:w-[30rem]">
             <SectionHeading title="Around the club" intro="The hall, the courts and the small details."
               isSample={!vm.hasClubPhotos} sampleNote="Renders for now, real photos to follow" />
+            <DragCue />
           </li>
           {vm.gallerySlots.map((photo, index) => (
             <li key={photo.key} className={`shrink-0 snap-center ${index % 2 ? 'md:self-end md:pb-12' : 'md:self-start md:pt-12'}`}>
