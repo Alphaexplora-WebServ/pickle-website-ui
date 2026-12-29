@@ -1,0 +1,45 @@
+@import "tailwindcss";
+
+/* Archivo, the typeface of the wordmark. One file holds every weight. */
+@font-face { font-family: "Archivo"; font-weight: 100 900; font-display: swap; src: url("./assets/fonts/archivo-latin.woff2") format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2212; }
+@font-face { font-family: "Archivo"; font-weight: 100 900; font-display: swap; src: url("./assets/fonts/archivo-latin-ext.woff2") format("woff2"); unicode-range: U+0100-0130, U+0132-0151, U+0154-024F, U+20A0-20AB, U+20AD-20CF; }
+
+/* Rally Place brand colours, measured from the logo. */
+@theme {
+  --color-navy: #244151;
+  --color-deep: #182d39;
+  --color-green: #387667;
+  --color-coral: #d15d44;
+  --color-coral-deep: #b04630;
+  --color-aqua: #d9ffff;
+  --color-gold: #d5a336;
+  --color-paper: #f6f0ee;
+  --color-mist: #ebe2de;
+  --color-ink: #244151;
+  --color-line: #d8ccc6;
+  --font-sans: "Archivo", system-ui, sans-serif;
+  --font-display: "Archivo", system-ui, sans-serif;
+}
+
+body { @apply bg-paper text-ink font-sans antialiased; }
+:focus-visible { outline: 3px solid var(--color-navy); outline-offset: 2px; }
+.on-dark :focus-visible { outline-color: var(--color-gold); }
+
+.no-scrollbar { scrollbar-width: none; }
+.no-scrollbar::-webkit-scrollbar { display: none; }
+
+@layer base {
+  h1, h2 { font-weight: 900; text-transform: uppercase; letter-spacing: -0.02em; line-height: 0.95; text-wrap: balance; }
+  h3 { font-weight: 900; letter-spacing: -0.015em; line-height: 1; }
+}
+
+@layer components {
+  /* Numbers and names set in the weight of the wordmark. */
+  .font-display { font-weight: 900; letter-spacing: -0.015em; }
+  .btn { @apply inline-flex min-h-12 items-center justify-center rounded-full px-7 font-bold transition-colors disabled:cursor-not-allowed disabled:opacity-50; }
+  .btn-gold { @apply bg-gold text-navy enabled:hover:bg-aqua hover:bg-aqua; }
+  .btn-ink { @apply bg-navy text-paper hover:bg-green; }
+  .btn-line { @apply border-2 border-ink/25 text-ink hover:border-ink; }
+  .input { @apply min-h-12 w-full rounded-xl border border-line bg-white px-4 py-2 text-ink; }
+  .wrap { @apply mx-auto w-full max-w-7xl px-5 md:px-8; }
+}
